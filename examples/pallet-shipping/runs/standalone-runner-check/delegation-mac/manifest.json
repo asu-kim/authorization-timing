@@ -1,0 +1,17 @@
+{
+  "mode": "delegation",
+  "clock": "monotonic since first operation",
+  "started_utc": "2026-12-14T05:24:10.477852+00:00",
+  "os": "Darwin",
+  "machine": "arm64",
+  "python": "3.12.0",
+  "source_sha256": {
+    "experiment.py": "7fcf506742cef55e558c7e39a8e572a5153b86f16751d7a0dc3610a5e5c092c9",
+    "live_fixture.py": "291a8992bc09bddf7dc37c098420e772a03ab60c3bb7bfda1078d7f876b75ac2"
+  },
+  "owner": "Node0",
+  "contractor": "Node1",
+  "service": "ResourceA",
+  "complete": true,
+  "sst_auth_jar_sha256": "d91887b468eca7c9a676c2287ac5d71c061471ec97320ad595537f8a1718332e"
+}

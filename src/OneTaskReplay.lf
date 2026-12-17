@@ -1,0 +1,44 @@
+// Logical cross-check using the Coordinator and checkpoint timing from OneTask.lf.
+target C {
+  fast: true,
+  timeout: 45 msec
+}
+
+import Coordinator, TaskScheduler, FaultTolerantTaskTemplate, TaskBody from "../third_party/playground-lingua-franca/examples/C/src/fault-tolerance/lib/FaultTolerantTaskTemplate.lf"
+
+reactor ReplayBody extends TaskBody {
+  state failed: bool = false
+
+  reaction(start_seg) -> f_seg {=
+    int fault = atoi(getenv("FAULT"));
+    int interrupted = !self->failed && fault >= start_seg->value ? fault : 0;
+    if (interrupted) self->failed = true;
+    lf_set(f_seg, interrupted);
+  =}
+}
+
+reactor ReplayTask extends FaultTolerantTaskTemplate {
+  body = new ReplayBody()
+  trigger.start_seg -> body.start_seg
+  body.f_seg -> advance.f_seg
+}
+
+main reactor {
+  task = new ReplayTask(
+      task_num=1,
+      dead_line=42,
+      num_of_segs=3,
+      wcet_f = {11, 11, 11},
+      wcet_s = {10, 10, 10})
+  coordinator = new Coordinator()
+  scheduler = new TaskScheduler<int>(period = 1 sec, in=0)
+  scheduler.trigger -> task.instantiate
+  task.instance_start_time -> coordinator.instance_start_time_update
+  task.task_info_update -> coordinator.task_info_update
+  task.failed_seg -> coordinator.failed_seg
+  coordinator.out -> task.re_execute after 0
+
+  reaction(task.failed_seg) {=
+    printf("REPLAY %d %lld\n", task.failed_seg->value, (long long)lf_time_logical_elapsed());
+  =}
+}

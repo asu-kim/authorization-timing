@@ -1,0 +1,3 @@
+case                       outcome      time (ms)   extra checks
+permitted-recheck          write         28.000        1
+Verified 1 jobs. Traces: /Users/hokeun/Development/podc-2027/podc-2027-experiments/examples/pallet-shipping/runs/2026-12-09-mac17-8/alternate-model

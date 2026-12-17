@@ -1,0 +1,13 @@
+time_ns,actor,event,value
+0,Job,start,0
+0,Auth,setup_grant,4214000
+7000,PalletizingRobot,pallet_ready,204
+44593000,PickupController,checkpoint,1
+83943000,PickupController,checkpoint,2
+124606000,PickupController,checkpoint,3
+124626000,PickupController,command,17
+124632000,AccessControl,write,17
+124632000,AccessControl,age_ns,128846000
+124637000,AutonomousForklift,pickup_started,204
+624634000,AutonomousForklift,arrived_at_dock,3
+624655000,PalletizingRobot,delivery_confirmed,17

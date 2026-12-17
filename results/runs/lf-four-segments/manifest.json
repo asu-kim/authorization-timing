@@ -1,0 +1,31 @@
+{
+  "evidence": "logical LF timer replay, four segments, no network",
+  "setup": "Positive supplied at job start, fault-free completion before timer at identical logical tag. The LF logical run records a request intention; it does not start a socket worker.",
+  "scenario_path": "scenarios/lf-four-segments.json",
+  "command": "python3 scripts/measure.py lf --scenario scenarios/lf-four-segments.json --out <new-dir>",
+  "build": "make build/bin/Recovery",
+  "python": "3.12.0 (main, May 19 2026, 13:57:42) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "schedules": 5,
+  "logical_completion_ms": [
+    28,
+    33,
+    33,
+    33,
+    33
+  ],
+  "failure_report_ms": [
+    null,
+    5,
+    12,
+    19,
+    26
+  ],
+  "sha256": {
+    "src/Recovery.lf": "7afe1bbec3ba296ab6fd56eafdca7f3209bbef039ff723e954d720fd07217d97",
+    "src/gate.h": "458d45ead70f1155a667097df78290b7b8fa6e774b02f4d77754f74f9b993c6a",
+    "scripts/measure.py": "0d37a624c8b2ef9afb17871f6acb6c7838e0c9dc79d7bb807f1653ce78c33bcc",
+    "results/runs/2026-11-26-lf-custom/lf-model.csv": "8772c0a815f2213cb1ca88ed2868c543a8d1c111ba20cdee0427bc06b413c37b",
+    "scenarios/lf-four-segments.json": "4e3fc73068a771732d906c94823f7246ce9ff957d40b09f722c88db15f18f0ef",
+    "build/bin/Recovery": "1396d8b568fe6a2e39042454d632ea23555e201c6e5c35302a43318d359a775d"
+  }
+}

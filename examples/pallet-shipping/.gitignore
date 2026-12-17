@@ -1,0 +1,5 @@
+runs/*
+!runs/mac-shipping-baseline/
+!runs/direct-delivery-sst-delegation/
+!runs/standalone-runner-check/
+runs/*/figures/

@@ -1,0 +1,22 @@
+{
+  "tree_games": 8640,
+  "feasible_games": 2542,
+  "games_with_zero_healthy_requests": 1850,
+  "mismatches": 0,
+  "single_trace_send_choices": 17010,
+  "stale_at_start_send_choices": 30618,
+  "reference_minimum_healthy_requests": {
+    "healthy_visibility_lag_0_L_10": 0,
+    "healthy_visibility_lag_0_L_11": 0,
+    "healthy_visibility_lag_0_L_12": 0,
+    "healthy_visibility_lag_0_L_13": 1,
+    "healthy_visibility_lag_0_L_35": 1,
+    "healthy_visibility_lag_0_L_36": null,
+    "healthy_visibility_lag_2_L_10": 0,
+    "healthy_visibility_lag_2_L_11": 0,
+    "healthy_visibility_lag_2_L_12": 1,
+    "healthy_visibility_lag_2_L_13": 1,
+    "healthy_visibility_lag_2_L_35": 1,
+    "healthy_visibility_lag_2_L_36": null
+  }
+}

@@ -1,0 +1,314 @@
+Compiling PalletPickupReExecution ...
+lfc: [1minfo[0m[1m: Generating code for: file:/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/re-execution/PalletPickupReExecution.lf[0m
+lfc: [1minfo[0m[1m: Generation mode: STANDALONE[0m
+lfc: [1minfo[0m[1m: Generating sources into: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/re-execution/PalletPickupReExecution[0m
+lfc: [1minfo[0m[1m: Target Configuration:
+      - workers: 1
+      - keepalive: true
+      - compiler: /usr/bin/clang
+      - files: [../lib/shipment.h, ../lib/timing.h][0m
+lfc: [1minfo[0m[1m: Copied '../lib/shipment.h' from the file system.[0m
+lfc: [1minfo[0m[1m: Copied '../lib/timing.h' from the file system.[0m
+Cleaning /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/include
+--- Current working directory: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/re-execution/PalletPickupReExecution/build
+--- Executing command: cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build -DCMAKE_INSTALL_BINDIR=bin -DLF_FILE_SEPARATOR='"/"' -DLF_SOURCE_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/re-execution -DLF_PACKAGE_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C -DLF_SOURCE_GEN_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/re-execution/PalletPickupReExecution /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/re-execution/PalletPickupReExecution
+-- The C compiler identification is AppleClang 21.0.0.21000101
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Including sources for threaded runtime with 1 worker(s) with scheduler=SCHED_NP and tracing=.
+-- Including the following sources: tag.c, clock.c, port.c, mixed_radix.c, reactor_common.c, lf_token.c, environment.c, threaded/reactor_threaded.c, threaded/scheduler_adaptive.c, threaded/scheduler_GEDF_NP.c, threaded/scheduler_NP.c, threaded/scheduler_sync_tag_advance.c, threaded/scheduler_instance.c, threaded/watchdog.c, utils/vector.c, utils/pqueue_base.c, utils/pqueue_tag.c, utils/pqueue.c, utils/util.c, utils/lf_semaphore.c, utils/hashset/hashset.c, utils/hashset/hashset_itr.c
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Applying preprocessor definitions to low-level-platform...
+-- LOG_LEVEL=2
+-- NUMBER_OF_WORKERS=1
+-- NUMBER_OF_WATCHDOGS=0
+-- Applying preprocessor definitions to platform...
+-- LOG_LEVEL=2
+-- Applying preprocessor definitions...
+-- LF_REACTION_GRAPH_BREADTH=4
+-- LOG_LEVEL=2
+-- NUMBER_OF_WORKERS=1
+-- NUMBER_OF_WATCHDOGS=0
+-- SCHEDULER=SCHED_NP
+-- LF_FILE_SEPARATOR="/"
+-- LF_SOURCE_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/re-execution"
+-- LF_SOURCE_GEN_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/re-execution/PalletPickupReExecution"
+-- LF_PACKAGE_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C"
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/re-execution/PalletPickupReExecution/build
+--- Current working directory: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/re-execution/PalletPickupReExecution/build
+--- Executing command: cmake --build . --target install --parallel 18 --config Debug
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_platform_util.c.o
+[ 11%] Building C object core/CMakeFiles/lf-platform-impl.dir/__/platform/impl/platform.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_unix_clock_support.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_macos_support.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_atomic_gcc_clang.c.o
+[ 13%] Linking C static library liblf-platform-impl.a
+[ 16%] Linking C static library liblf-low-level-platform-impl.a
+[ 16%] Built target lf-platform-impl
+[ 16%] Built target lf-low-level-platform-impl
+[ 23%] Building C object core/CMakeFiles/reactor-c.dir/mixed_radix.c.o
+[ 23%] Building C object core/CMakeFiles/reactor-c.dir/port.c.o
+[ 23%] Building C object core/CMakeFiles/reactor-c.dir/tag.c.o
+[ 25%] Building C object core/CMakeFiles/reactor-c.dir/reactor_common.c.o
+[ 27%] Building C object core/CMakeFiles/reactor-c.dir/environment.c.o
+[ 34%] Building C object core/CMakeFiles/reactor-c.dir/clock.c.o
+[ 34%] Building C object core/CMakeFiles/reactor-c.dir/lf_token.c.o
+[ 34%] Building C object core/CMakeFiles/reactor-c.dir/threaded/reactor_threaded.c.o
+[ 37%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_adaptive.c.o
+[ 46%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_sync_tag_advance.c.o
+[ 46%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_GEDF_NP.c.o
+[ 46%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_instance.c.o
+[ 46%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_NP.c.o
+[ 51%] Building C object core/CMakeFiles/reactor-c.dir/utils/vector.c.o
+[ 55%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue_tag.c.o
+[ 58%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue.c.o
+[ 58%] Building C object core/CMakeFiles/reactor-c.dir/threaded/watchdog.c.o
+[ 58%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue_base.c.o
+[ 60%] Building C object core/CMakeFiles/reactor-c.dir/utils/util.c.o
+[ 62%] Building C object core/CMakeFiles/reactor-c.dir/utils/lf_semaphore.c.o
+[ 65%] Building C object core/CMakeFiles/reactor-c.dir/utils/hashset/hashset.c.o
+[ 67%] Building C object core/CMakeFiles/reactor-c.dir/utils/hashset/hashset_itr.c.o
+[ 69%] Building C object core/CMakeFiles/reactor-c.dir/__/platform/impl/platform.c.o
+[ 72%] Linking C static library libreactor-c.a
+[ 72%] Built target reactor-c
+[ 74%] Building C object CMakeFiles/PalletPickupReExecution.dir/lib/schedule.c.o
+[ 90%] Building C object CMakeFiles/PalletPickupReExecution.dir/_palletizingrobot.c.o
+[ 90%] Building C object CMakeFiles/PalletPickupReExecution.dir/_pickupcontroller.c.o
+[ 90%] Building C object CMakeFiles/PalletPickupReExecution.dir/_initialauthorization.c.o
+[ 90%] Building C object CMakeFiles/PalletPickupReExecution.dir/_checkonevent.c.o
+[ 90%] Building C object CMakeFiles/PalletPickupReExecution.dir/_autonomousforklift.c.o
+[ 90%] Building C object CMakeFiles/PalletPickupReExecution.dir/_auth.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupReExecution.dir/_palletpickupreexecution_main.c.o
+[ 95%] Building C object CMakeFiles/PalletPickupReExecution.dir/__lf_gendelay_96337714.c.o
+[ 95%] Building C object CMakeFiles/PalletPickupReExecution.dir/_accesscontrol.c.o
+[ 97%] Building C object CMakeFiles/PalletPickupReExecution.dir/PalletPickupReExecution.c.o
+[100%] Linking C executable PalletPickupReExecution
+[100%] Built target PalletPickupReExecution
+Install the project...
+-- Install configuration: "Release"
+lfc: [1minfo[0m[1m: SUCCESS: Compiling generated code for PalletPickupReExecution finished with no errors.[0m
+lfc: [1minfo[0m[1m: Code generation finished.[0m
+Compiling PalletPickupTimer ...
+lfc: [1minfo[0m[1m: Generating code for: file:/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/timer/PalletPickupTimer.lf[0m
+lfc: [1minfo[0m[1m: Generation mode: STANDALONE[0m
+lfc: [1minfo[0m[1m: Generating sources into: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/timer/PalletPickupTimer[0m
+lfc: [1minfo[0m[1m: Target Configuration:
+      - workers: 1
+      - keepalive: true
+      - compiler: /usr/bin/clang
+      - files: [../lib/shipment.h, ../lib/timing.h][0m
+lfc: [1minfo[0m[1m: Copied '../lib/shipment.h' from the file system.[0m
+lfc: [1minfo[0m[1m: Copied '../lib/timing.h' from the file system.[0m
+Cleaning /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/include
+--- Current working directory: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/timer/PalletPickupTimer/build
+--- Executing command: cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build -DCMAKE_INSTALL_BINDIR=bin -DLF_FILE_SEPARATOR='"/"' -DLF_SOURCE_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/timer -DLF_PACKAGE_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C -DLF_SOURCE_GEN_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/timer/PalletPickupTimer /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/timer/PalletPickupTimer
+-- The C compiler identification is AppleClang 21.0.0.21000101
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Including sources for threaded runtime with 1 worker(s) with scheduler=SCHED_NP and tracing=.
+-- Including the following sources: tag.c, clock.c, port.c, mixed_radix.c, reactor_common.c, lf_token.c, environment.c, threaded/reactor_threaded.c, threaded/scheduler_adaptive.c, threaded/scheduler_GEDF_NP.c, threaded/scheduler_NP.c, threaded/scheduler_sync_tag_advance.c, threaded/scheduler_instance.c, threaded/watchdog.c, utils/vector.c, utils/pqueue_base.c, utils/pqueue_tag.c, utils/pqueue.c, utils/util.c, utils/lf_semaphore.c, utils/hashset/hashset.c, utils/hashset/hashset_itr.c
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Applying preprocessor definitions to low-level-platform...
+-- LOG_LEVEL=2
+-- NUMBER_OF_WORKERS=1
+-- NUMBER_OF_WATCHDOGS=0
+-- Applying preprocessor definitions to platform...
+-- LOG_LEVEL=2
+-- Applying preprocessor definitions...
+-- LF_REACTION_GRAPH_BREADTH=4
+-- LOG_LEVEL=2
+-- NUMBER_OF_WORKERS=1
+-- NUMBER_OF_WATCHDOGS=0
+-- SCHEDULER=SCHED_NP
+-- LF_FILE_SEPARATOR="/"
+-- LF_SOURCE_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/timer"
+-- LF_SOURCE_GEN_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/timer/PalletPickupTimer"
+-- LF_PACKAGE_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C"
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/timer/PalletPickupTimer/build
+--- Current working directory: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/timer/PalletPickupTimer/build
+--- Executing command: cmake --build . --target install --parallel 18 --config Debug
+[  6%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_unix_clock_support.c.o
+[  9%] Building C object core/CMakeFiles/lf-platform-impl.dir/__/platform/impl/platform.c.o
+[  9%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_macos_support.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_platform_util.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_atomic_gcc_clang.c.o
+[ 13%] Linking C static library liblf-platform-impl.a
+[ 16%] Linking C static library liblf-low-level-platform-impl.a
+[ 16%] Built target lf-platform-impl
+[ 16%] Built target lf-low-level-platform-impl
+[ 20%] Building C object core/CMakeFiles/reactor-c.dir/port.c.o
+[ 20%] Building C object core/CMakeFiles/reactor-c.dir/tag.c.o
+[ 25%] Building C object core/CMakeFiles/reactor-c.dir/reactor_common.c.o
+[ 25%] Building C object core/CMakeFiles/reactor-c.dir/mixed_radix.c.o
+[ 32%] Building C object core/CMakeFiles/reactor-c.dir/lf_token.c.o
+[ 32%] Building C object core/CMakeFiles/reactor-c.dir/clock.c.o
+[ 32%] Building C object core/CMakeFiles/reactor-c.dir/threaded/reactor_threaded.c.o
+[ 34%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_NP.c.o
+[ 39%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue_tag.c.o
+[ 39%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_adaptive.c.o
+[ 44%] Building C object core/CMakeFiles/reactor-c.dir/threaded/watchdog.c.o
+[ 44%] Building C object core/CMakeFiles/reactor-c.dir/utils/vector.c.o
+[ 53%] Building C object core/CMakeFiles/reactor-c.dir/environment.c.o
+[ 53%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_GEDF_NP.c.o
+[ 53%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue.c.o
+[ 53%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_instance.c.o
+[ 55%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue_base.c.o
+[ 58%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_sync_tag_advance.c.o
+[ 60%] Building C object core/CMakeFiles/reactor-c.dir/utils/util.c.o
+[ 62%] Building C object core/CMakeFiles/reactor-c.dir/utils/hashset/hashset_itr.c.o
+[ 67%] Building C object core/CMakeFiles/reactor-c.dir/utils/hashset/hashset.c.o
+[ 67%] Building C object core/CMakeFiles/reactor-c.dir/utils/lf_semaphore.c.o
+[ 69%] Building C object core/CMakeFiles/reactor-c.dir/__/platform/impl/platform.c.o
+[ 72%] Linking C static library libreactor-c.a
+[ 72%] Built target reactor-c
+[ 74%] Building C object CMakeFiles/PalletPickupTimer.dir/_palletizingrobot.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupTimer.dir/_initialauthorization.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupTimer.dir/lib/schedule.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupTimer.dir/_autonomousforklift.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupTimer.dir/_palletpickuptimer_main.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupTimer.dir/_pickupcontroller.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupTimer.dir/_auth.c.o
+[ 93%] Building C object CMakeFiles/PalletPickupTimer.dir/_checkontimer.c.o
+[ 95%] Building C object CMakeFiles/PalletPickupTimer.dir/_accesscontrol.c.o
+[ 95%] Building C object CMakeFiles/PalletPickupTimer.dir/PalletPickupTimer.c.o
+[ 97%] Building C object CMakeFiles/PalletPickupTimer.dir/__lf_gendelay_96337714.c.o
+[100%] Linking C executable PalletPickupTimer
+[100%] Built target PalletPickupTimer
+Install the project...
+-- Install configuration: "Release"
+lfc: [1minfo[0m[1m: SUCCESS: Compiling generated code for PalletPickupTimer finished with no errors.[0m
+lfc: [1minfo[0m[1m: Code generation finished.[0m
+Compiling PalletPickupRevocation ...
+lfc: [1minfo[0m[1m: Generating code for: file:/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/revocation/PalletPickupRevocation.lf[0m
+lfc: [1minfo[0m[1m: Generation mode: STANDALONE[0m
+lfc: [1minfo[0m[1m: Generating sources into: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/revocation/PalletPickupRevocation[0m
+lfc: [1minfo[0m[1m: Target Configuration:
+      - workers: 1
+      - keepalive: true
+      - compiler: /usr/bin/clang
+      - files: [../lib/shipment.h, ../lib/timing.h][0m
+lfc: [1minfo[0m[1m: Copied '../lib/shipment.h' from the file system.[0m
+lfc: [1minfo[0m[1m: Copied '../lib/timing.h' from the file system.[0m
+Cleaning /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/include
+--- Current working directory: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/revocation/PalletPickupRevocation/build
+--- Executing command: cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build -DCMAKE_INSTALL_BINDIR=bin -DLF_FILE_SEPARATOR='"/"' -DLF_SOURCE_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/revocation -DLF_PACKAGE_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C -DLF_SOURCE_GEN_DIRECTORY=/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/revocation/PalletPickupRevocation /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/revocation/PalletPickupRevocation
+-- The C compiler identification is AppleClang 21.0.0.21000101
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Including sources for threaded runtime with 1 worker(s) with scheduler=SCHED_NP and tracing=.
+-- Including the following sources: tag.c, clock.c, port.c, mixed_radix.c, reactor_common.c, lf_token.c, environment.c, threaded/reactor_threaded.c, threaded/scheduler_adaptive.c, threaded/scheduler_GEDF_NP.c, threaded/scheduler_NP.c, threaded/scheduler_sync_tag_advance.c, threaded/scheduler_instance.c, threaded/watchdog.c, utils/vector.c, utils/pqueue_base.c, utils/pqueue_tag.c, utils/pqueue.c, utils/util.c, utils/lf_semaphore.c, utils/hashset/hashset.c, utils/hashset/hashset_itr.c
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Applying preprocessor definitions to low-level-platform...
+-- LOG_LEVEL=2
+-- NUMBER_OF_WORKERS=1
+-- NUMBER_OF_WATCHDOGS=0
+-- Applying preprocessor definitions to platform...
+-- LOG_LEVEL=2
+-- Applying preprocessor definitions...
+-- LF_REACTION_GRAPH_BREADTH=4
+-- LOG_LEVEL=2
+-- NUMBER_OF_WORKERS=1
+-- NUMBER_OF_WATCHDOGS=0
+-- SCHEDULER=SCHED_NP
+-- LF_FILE_SEPARATOR="/"
+-- LF_SOURCE_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/revocation"
+-- LF_SOURCE_GEN_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/revocation/PalletPickupRevocation"
+-- LF_PACKAGE_DIRECTORY="/Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C"
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/revocation/PalletPickupRevocation/build
+--- Current working directory: /Users/hokeun/Development/podc-2027/podc-2027-experiments/third_party/playground-lingua-franca/examples/C/src/pallet-shipping/build/src-gen/pallet-shipping/revocation/PalletPickupRevocation/build
+--- Executing command: cmake --build . --target install --parallel 18 --config Debug
+[ 11%] Building C object core/CMakeFiles/lf-platform-impl.dir/__/platform/impl/platform.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_atomic_gcc_clang.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_macos_support.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_platform_util.c.o
+[ 11%] Building C object core/CMakeFiles/lf-low-level-platform-impl.dir/__/low_level_platform/impl/src/lf_unix_clock_support.c.o
+[ 13%] Linking C static library liblf-platform-impl.a
+[ 15%] Linking C static library liblf-low-level-platform-impl.a
+[ 15%] Built target lf-platform-impl
+[ 15%] Built target lf-low-level-platform-impl
+[ 20%] Building C object core/CMakeFiles/reactor-c.dir/tag.c.o
+[ 20%] Building C object core/CMakeFiles/reactor-c.dir/port.c.o
+[ 22%] Building C object core/CMakeFiles/reactor-c.dir/environment.c.o
+[ 29%] Building C object core/CMakeFiles/reactor-c.dir/clock.c.o
+[ 31%] Building C object core/CMakeFiles/reactor-c.dir/mixed_radix.c.o
+[ 31%] Building C object core/CMakeFiles/reactor-c.dir/lf_token.c.o
+[ 31%] Building C object core/CMakeFiles/reactor-c.dir/reactor_common.c.o
+[ 36%] Building C object core/CMakeFiles/reactor-c.dir/threaded/reactor_threaded.c.o
+[ 36%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_GEDF_NP.c.o
+[ 40%] Building C object core/CMakeFiles/reactor-c.dir/threaded/watchdog.c.o
+[ 43%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_adaptive.c.o
+[ 45%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_NP.c.o
+[ 45%] Building C object core/CMakeFiles/reactor-c.dir/utils/vector.c.o
+[ 47%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue.c.o
+[ 50%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_instance.c.o
+[ 54%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue_base.c.o
+[ 54%] Building C object core/CMakeFiles/reactor-c.dir/threaded/scheduler_sync_tag_advance.c.o
+[ 56%] Building C object core/CMakeFiles/reactor-c.dir/utils/pqueue_tag.c.o
+[ 59%] Building C object core/CMakeFiles/reactor-c.dir/utils/util.c.o
+[ 61%] Building C object core/CMakeFiles/reactor-c.dir/utils/lf_semaphore.c.o
+[ 63%] Building C object core/CMakeFiles/reactor-c.dir/utils/hashset/hashset.c.o
+[ 65%] Building C object core/CMakeFiles/reactor-c.dir/__/platform/impl/platform.c.o
+[ 68%] Building C object core/CMakeFiles/reactor-c.dir/utils/hashset/hashset_itr.c.o
+[ 70%] Linking C static library libreactor-c.a
+[ 70%] Built target reactor-c
+[ 72%] Building C object CMakeFiles/PalletPickupRevocation.dir/lib/schedule.c.o
+[ 77%] Building C object CMakeFiles/PalletPickupRevocation.dir/_palletizingrobot.c.o
+[ 77%] Building C object CMakeFiles/PalletPickupRevocation.dir/_autonomousforklift.c.o
+[ 79%] Building C object CMakeFiles/PalletPickupRevocation.dir/_palletpickuprevocation_main.c.o
+[ 84%] Building C object CMakeFiles/PalletPickupRevocation.dir/_pickupcontroller.c.o
+[ 84%] Building C object CMakeFiles/PalletPickupRevocation.dir/_initialauthorization.c.o
+[ 86%] Building C object CMakeFiles/PalletPickupRevocation.dir/_auth.c.o
+[ 88%] Building C object CMakeFiles/PalletPickupRevocation.dir/_resourceowner.c.o
+[ 95%] Building C object CMakeFiles/PalletPickupRevocation.dir/PalletPickupRevocation.c.o
+[ 95%] Building C object CMakeFiles/PalletPickupRevocation.dir/__lf_gendelay_96337714.c.o
+[ 95%] Building C object CMakeFiles/PalletPickupRevocation.dir/_accesscontrol.c.o
+[ 97%] Building C object CMakeFiles/PalletPickupRevocation.dir/_checkatcompletion.c.o
+[100%] Linking C executable PalletPickupRevocation
+[100%] Built target PalletPickupRevocation
+Install the project...
+-- Install configuration: "Release"
+lfc: [1minfo[0m[1m: SUCCESS: Compiling generated code for PalletPickupRevocation finished with no errors.[0m
+lfc: [1minfo[0m[1m: Code generation finished.[0m
+case                       outcome      time (ms)   extra checks
+cached-last                stale         41.000        0
+finish-last                late          45.000        1
+report-last                write         41.000        1
+report-first               write         41.000        1
+report-middle              write         41.000        1
+finish-boundary            write         42.000        1
+report-boundary            write         42.000        1
+timer-healthy              write         30.000        0
+timer-last12               write         42.000        1
+timer-last13               late          43.000        1
+fixed-last13               write         41.000        1
+fixed-last35               write         41.000        1
+fixed-healthy              write         30.000        1
+timer-healthy-lag4         write         34.000        1
+revoked-cached             write         24.000        0
+revoked-recheck            denied        28.000        1
+permitted-cached           write         24.000        0
+permitted-recheck          write         28.000        1
+wrong-pallet               wrong_pallet    24.000        0
+missing-carton             incomplete_load    24.000        0
+Verified 20 jobs. Traces: /Users/hokeun/Development/podc-2027/podc-2027-experiments/examples/pallet-shipping/runs/2026-12-09-mac17-8/model

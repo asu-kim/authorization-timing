@@ -1,0 +1,175 @@
+{
+  "sample_date": "2026-11-26",
+  "timezone": "America/Phoenix",
+  "hardware": {
+    "computer": "MacBook Pro",
+    "id": "Mac17,8",
+    "chip": "Apple M5 Pro",
+    "cores": 18,
+    "architecture": "arm64",
+    "macos": "26.5.2 (25F84)",
+    "darwin": "25.5.0"
+  },
+  "tools": {
+    "lfc": {
+      "version": "0.13.0",
+      "path": "/Users/hokeun/.local/bin/lfc",
+      "resolved": "/Users/hokeun/.local/share/lingua-franca/cli/bin/lfc",
+      "cli_jar_sha256": "f21773a2a27898f1536c6c4c4094c6b9f74aa5cef5cc935d3f8740646ac8bbcd"
+    },
+    "measured_python": "3.12.0, /Users/hokeun/.pyenv/versions/3.12.0/bin/python3",
+    "other_system_python": "3.9.6, /usr/bin/python3",
+    "sst_python": "/Users/hokeun/Development/iotauth/entity/python/.venv/bin/python, Python 3.12.0, cryptography 50.0.2; adapter imports the exported pinned source",
+    "compiler_used": "/usr/bin/clang, Apple Clang 21.0.0 (clang-2100.1.1.101)",
+    "other_clang_on_interactive_path": "Homebrew LLVM 22.1.8",
+    "cmake_used": "/opt/homebrew/bin/cmake 4.3.4 (from CMakeCache.txt)",
+    "other_cmake_on_interactive_path": "pyenv CMake 4.1.3",
+    "java": "Homebrew OpenJDK 17.0.19",
+    "maven": "3.9.16",
+    "node": "v26.0.0",
+    "npm": "11.12.1",
+    "openssl": "3.5.9",
+    "matplotlib": "3.11.1",
+    "latexmk": "4.88",
+    "tex": "TeX Live 2026, pdfTeX 1.40.29, acmart 2.16"
+  },
+  "submodules": {
+    "lingua-franca": "29e0a7efc191070de369601ffe3b7068295e713c",
+    "lingua-franca/core/src/main/resources/lib/c/reactor-c": "b6fd23cd5f1681f654a42d7de5c68f0e4be19f8e",
+    "playground-lingua-franca": "6823f3a2dcf9b087d6cfcb8c49019c4b6799ef0f",
+    "iotauth": "9831f2c044f5b63a93c20fab59f1e7fa4ed48c13",
+    "iotauth/entity/c": "cf95b850ec6eb23368f277593a7f632fa98b1ee4"
+  },
+  "references": {
+    "hokeun-pubs": "5e9430ae276825995da0c980edb7b33e0c8af40a",
+    "proposals": "855f7eaa9f3cfb0aef4209f330be79134216cccc",
+    "lf-lang.github.io": "409c737340846d07b7af5275e6a419fd97b56052",
+    "iotauth.github.io": "e1fa34222d6b6a527b354add45574b01839bb325",
+    "iotauth_experiments": "c54e0bd7b3c7a14e594f23f0f0dcc3d0b877d32d"
+  },
+  "paper_revision": "db5bdc1093e5dfca85b041fd5c42037afd84a3e4",
+  "source_revision_at_final_model_export": "053a9ef58290a51fb441b210c1e30b1e3403ad66",
+  "scenario": {
+    "path": "scenarios/one-task.json",
+    "sha256": "8b586252c92e27f82f9e88e8959c26a79959e874d6c333b686a3037eb5e0558b"
+  },
+  "experiments": [
+    {
+      "source": "analytical",
+      "command": "make model",
+      "revision": "053a9ef58290a51fb441b210c1e30b1e3403ad66",
+      "cases": "204 integer-ms persistent traces plus 8 control traces; evaluation at send + floor(L/2)"
+    },
+    {
+      "source": "lf-model",
+      "command": "make lf",
+      "revision": "053a9ef58290a51fb441b210c1e30b1e3403ad66",
+      "schedules": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "warmups": 0,
+      "repetitions": 1,
+      "clock": "logical LF tags relative to job release",
+      "entry_points": [
+        "OneTaskReplay",
+        "Recovery --fast true"
+      ]
+    },
+    {
+      "source": "localhost-test",
+      "command": "make mac PYTHON=/Users/hokeun/.pyenv/versions/3.12.0/bin/python3",
+      "code_snapshot": "d8892b2e1451fc37c06088a45c788c46d9ac4eb3",
+      "working_tree": "Run before the initial commit. Recovery.lf, gate.h, service.py, measure.py and scenario as committed in d8892b2. The later playground cross-check is independent of the measured executable.",
+      "entry_point": "build/bin/Recovery",
+      "cells": 30,
+      "warmups_per_cell": 1,
+      "repetitions_per_cell": 30,
+      "measured_jobs": 900,
+      "pairing": "identical schedules with policy order alternated by cell and repeat",
+      "injection": "half of requested delay before evaluation, half before reply; no sleep for zero",
+      "timing": "LF logical actions plus CLOCK_MONOTONIC physical pacing and gate. One process per job; server stays warm."
+    },
+    {
+      "source": "real-sst",
+      "prepare_command": "MAVEN_ARGS=-o npm_config_offline=true bash scripts/prepare-sst.sh >raw/sst-build.log 2>&1",
+      "command": "make sst SST_PYTHON=/Users/hokeun/Development/iotauth/entity/python/.venv/bin/python",
+      "revision": "d8892b2e1451fc37c06088a45c788c46d9ac4eb3",
+      "working_tree": "Only output files were untracked. Private SST build changes loopback listener addresses using the tracked preparation script. No policy handler changes.",
+      "fixture": "examples/configs/privilege.graph; Node0 delegates to Node1 for ResourceA and then revokes",
+      "cells": 2,
+      "warmups_per_cell": 3,
+      "repetitions_per_cell": 30,
+      "measured_jobs": 60,
+      "policy": "report",
+      "fault": 1,
+      "injected_ms": 0,
+      "reply_evidence": "fresh TARGET_GROUP lookup; Auth fails the revoked group lookup; validated positive key response echoes new nonce",
+      "age_basis": "gate CLOCK_MONOTONIC dispatch minus request start, before adapter connect",
+      "pilot": "five measured jobs per grant state preceded the archived run. No timely granted dispatch in pilot. Pilot excluded.",
+      "runtime_jar_sha256": "d91887b468eca7c9a676c2287ac5d71c061471ec97320ad595537f8a1718332e",
+      "bundled_maven_coordinates": [
+        "ch.qos.logback:logback-classic:1.2.13",
+        "ch.qos.logback:logback-core:1.2.13",
+        "com.google.errorprone:error_prone_annotations:2.50.0",
+        "com.google.guava:failureaccess:1.0.3",
+        "com.google.guava:guava:33.7.1-jre",
+        "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+        "com.google.j2objc:j2objc-annotations:3.1",
+        "com.googlecode.json-simple:json-simple:1.1.1",
+        "commons-cli:commons-cli:1.3.1",
+        "org.eclipse.jetty:jetty-alpn-client:10.0.24",
+        "org.eclipse.jetty:jetty-client:10.0.24",
+        "org.eclipse.jetty:jetty-http:10.0.24",
+        "org.eclipse.jetty:jetty-io:10.0.24",
+        "org.eclipse.jetty:jetty-server:10.0.24",
+        "org.eclipse.jetty:jetty-util:10.0.24",
+        "org.iot.auth:auth-server:0.0.1",
+        "org.iot.auth:library:0.0.1",
+        "org.slf4j:slf4j-api:2.1.0-alpha1",
+        "org.slf4j:slf4j-simple:2.1.0-alpha1",
+        "org.xerial:sqlite-jdbc:3.54.1.0"
+      ]
+    },
+    {
+      "source": "paper-assets",
+      "command": "make paper-assets PAPER_DIR=../podc-2027-paper",
+      "revision": "053a9ef58290a51fb441b210c1e30b1e3403ad66",
+      "inputs": [
+        "results/model.csv",
+        "results/localhost-summary.csv"
+      ],
+      "outputs": [
+        "results/curves.csv",
+        "../podc-2027-paper/figures/readiness.pdf",
+        "../podc-2027-paper/tables/loopback.tex"
+      ]
+    },
+    {
+      "source": "paper-build",
+      "command": "latexmk -pdf main.tex",
+      "cwd": "../podc-2027-paper",
+      "standalone_verification": "Fresh local clone of the paper commit, identical extracted page text, 5 pages."
+    }
+  ],
+  "local_only_sha256": {
+    "build/bin/Recovery": "e3239614cbdc23562a01b6e57bf238865b29abf2ef63b49d906d373aa22ab5bf",
+    "build/bin/OneTaskReplay": "d4954e0f29f9a67903475e88ef7d8bb8e3851889397a5a52fb1823a108a7b88f",
+    "raw/localhost.csv": "c4fe8e79d1ce7cc17f458fca4538f774411cd5c309d74999a5eae16e97e2d06d"
+  },
+  "archived_sha256": {
+    "results/curves.csv": "8bc8a1546cf1016923a460a788d0a6e6ea224d2a007c63b384624aeb9e993d17",
+    "results/lf-model.csv": "7bb153301e1d3830555669fa9eb69d4f30b3215f5acdaee60bbed7799ad2b248",
+    "results/localhost-examples.csv": "327df8c38376a7288ca7e8727db1390ece5e7c8f457d025ceb6e475d3683695b",
+    "results/localhost-summary.csv": "06cd8b0857d0fec9ed9d01eed10221a18c136ace4b5327a1c46c3b2e0f95c34f",
+    "results/model.csv": "71cb9620a31b7a64bba4ccf2089014059d27e44a578e4ae56b5d2049c43bd988",
+    "results/playground-replay.csv": "e8e9ecedb68a29d42b19869864a2543329b06c8abc0f1f2c5ca513cfe82ee219",
+    "results/sst.csv": "cd8a62ba9e56830a82505e61ffe177c320890b1d85dc642137543ec2bcee59b6"
+  },
+  "paper_assets_sha256": {
+    "figures/readiness.pdf": "ac2ca094f23db519b9c17ca595dffea7dbecec3a7211d63675adfd789bfeb413",
+    "tables/loopback.tex": "06ec590399fd15ed953815cf368c2dc51d4e94aebbec06ad081a0c0a4ad45cbc"
+  }
+}

@@ -1,0 +1,2 @@
+# Preserve the csv module's CRLF records and the archived sample digests.
+*.csv -text whitespace=cr-at-eol

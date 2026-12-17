@@ -1,0 +1,7 @@
+state,policy,fault,n,dispatch,denied,stale,deadline,error,initial_requests,supplemental_requests,supplemental_grants,supplemental_denials,initial_rtt_n,initial_rtt_p50_ms,initial_rtt_p95_ms,initial_rtt_max_ms,rtt_n,rtt_p50_ms,rtt_p95_ms,rtt_max_ms,compute_n,compute_p50_ms,compute_p95_ms,compute_max_ms,dispatch_n,dispatch_p50_ms,dispatch_p95_ms,dispatch_max_ms,age_n,age_p50_ms,age_p95_ms,age_max_ms
+persistent,report,1,30,6,0,0,24,0,0,30,30,0,0,,,,30,3.7729999999999997,6.304,6.396,30,42.542500000000004,42.962,42.967,6,41.179,41.978,41.978,30,29.247500000000002,31.496,31.929
+persistent,timer,0,30,23,0,7,0,0,30,1,1,0,30,3.5315000000000003,4.899,18.324,1,2.868,2.868,2.868,30,30.6665,31.115,32.051,23,30.616,30.88,30.998,23,34.027,34.788,34.968
+persistent,timer,3,30,21,0,0,9,0,30,30,30,0,30,3.7525,5.059,6.948,30,3.9545,5.601,6.575,30,41.792500000000004,42.209,42.789,21,41.739,41.896,41.991,30,8.046,10.346,12.102
+revoked,report,1,30,0,30,0,0,0,0,30,0,30,0,,,,30,2.503,3.032,3.154,30,42.561,42.892,43.071,0,,,,0,,,
+revoked,timer,0,30,0,30,0,0,0,30,0,0,0,30,2.3114999999999997,2.783,2.976,0,,,,30,30.251,30.658,30.898,0,,,,0,,,
+revoked,timer,3,30,0,30,0,0,0,30,0,0,0,30,2.199,2.977,3.43,0,,,,30,41.2505,41.625,41.638,0,,,,0,,,

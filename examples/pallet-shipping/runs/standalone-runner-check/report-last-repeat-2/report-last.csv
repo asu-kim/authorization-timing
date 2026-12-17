@@ -1,0 +1,13 @@
+time_ns,actor,event,value
+0,Job,start,0
+0,Auth,setup_grant,12750000
+6000,PalletizingRobot,pallet_ready,204
+50841000,PickupController,checkpoint,1
+105025000,PickupController,checkpoint,2
+160016000,PickupController,failure,3
+160074000,Auth,request,1
+167756000,Auth,received,1
+167786000,Auth,reply,1
+210025000,PickupController,checkpoint,3
+210037000,PickupController,command,17
+210041000,AccessControl,late,0

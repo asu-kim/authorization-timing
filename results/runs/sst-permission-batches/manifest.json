@@ -1,0 +1,37 @@
+{
+  "started": "2026-11-26T18:29:57.087326-07:00",
+  "source": "live Java Auth101 on Mac loopback",
+  "rerun": "/Users/hokeun/Development/iotauth/entity/python/.venv/bin/python scripts/sst.py --seed 20261126 --repetitions 30 --warmups 3",
+  "executable_platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.12.0 (main, May 19 2026, 13:57:42) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "seed": 20261126,
+  "experiments_base": "46b8bf7e943e6b39e1ee1afd9a0f65cf244e83bf",
+  "source_sha256": {
+    "scripts/sst.py": "ac70142b9403b46d31ff5f3a34570b8d47eb7f3c1ea1d645cd6428dbb8b52334",
+    "scripts/measure.py": "ca295b5ccf013f5feaa75cc7e8ea1356b6d33d3e970e663ce8ea182cb6c1f424",
+    "src/service.py": "a9e30488bf401f1ca634cd2022e9b9c6b8e83a52867ca1753938c24bb11af383",
+    "src/gate.h": "458d45ead70f1155a667097df78290b7b8fa6e774b02f4d77754f74f9b993c6a",
+    "src/Recovery.lf": "7afe1bbec3ba296ab6fd56eafdca7f3209bbef039ff723e954d720fd07217d97",
+    "scripts/prepare-sst.sh": "2554cb1e9c6e82e7ab91ba73e78ecaf10bf5716d58af227378f29d860b72fe28",
+    "build/bin/Recovery": "1396d8b568fe6a2e39042454d632ea23555e201c6e5c35302a43318d359a775d"
+  },
+  "auth_revision": "9831f2c044f5b63a93c20fab59f1e7fa4ed48c13",
+  "auth_jar_sha256": "d91887b468eca7c9a676c2287ac5d71c061471ec97320ad595537f8a1718332e",
+  "fixture": "privilege.graph, Node0 delegates Node1 -> ResourceA; acknowledged withdrawal before second batch",
+  "eligibility": "One fresh group-key request per adapter query, verified nonce on a positive response. The controller maps this permission to its local mailbox and binds the verdict to job and request ordinal on a loopback connection. Auth checks group-key permission.",
+  "clock": "Gate CLOCK_MONOTONIC. Age bounded by d-q. Setup q0/a0 are signed relative to job start. Timer initial decision obtained synchronously immediately before job start.",
+  "accounting": "Initial requests are separate from additional job requests. Management grant/revoke are two setup operations for the entire experiment.",
+  "warmups_per_cell": 3,
+  "measurements_per_cell": 30,
+  "programmed_delay_ms": 0,
+  "order": "grant batch then acknowledged-revocation batch, cell order shuffled per repeat",
+  "physical_output": "local mailbox write sampled immediately beforehand",
+  "auth_lookup_rejections_including_warmups": 99,
+  "private_diagnostics": "build/sst-run.wjn8e51c",
+  "file_sha256": {
+    "summary.csv": "863222de00c718333284e310060b2cd77f5c0318f75233f9687cef66783bff96",
+    "trials.csv": "25e12f55ea66227385020dfece762e51652beffbbb26a492a0b99c48ce6a517d",
+    "warmups.csv": "6bf136617e0c084dc60a1f19d6953cfc6256346d2a1087b33cf86d604a2cfcd4",
+    "scenario.json": "8b586252c92e27f82f9e88e8959c26a79959e874d6c333b686a3037eb5e0558b"
+  }
+}

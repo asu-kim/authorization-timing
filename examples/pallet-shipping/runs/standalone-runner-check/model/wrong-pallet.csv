@@ -1,0 +1,9 @@
+time_ns,actor,event,value
+0,Job,start,0
+0,Auth,initial_grant,0
+0,PalletizingRobot,pallet_ready,205
+8000000,PickupController,checkpoint,1
+16000000,PickupController,checkpoint,2
+24000000,PickupController,checkpoint,3
+24000000,PickupController,command,17
+24000000,AccessControl,wrong_pallet,0

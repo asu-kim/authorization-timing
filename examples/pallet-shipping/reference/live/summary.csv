@@ -1,0 +1,11 @@
+case,program,policy,job,order_id,expected_pallet,scanned_pallet,expected_cartons,stacked_cartons,dock,pickup_issued,dock_delivery,pickup_after_hold,fault,publication_lag_units,revoked,model_rtt_ms,outcome,terminal_ns,extra_requests
+finish-last,PalletPickupReExecution,completion,1,17,204,204,12,12,3,0,0,0,3,0,0,,late,210238154,1
+report-last,PalletPickupReExecution,report,2,17,204,204,12,12,3,1,1,0,3,0,0,,write,205134495,1
+timer-healthy,PalletPickupTimer,timer,3,17,204,204,12,12,3,1,1,0,0,0,0,,write,150136003,0
+fixed-healthy,PalletPickupTimer,fixed,4,17,204,204,12,12,3,1,1,0,0,0,0,,write,150131881,1
+revoked-cached,PalletPickupRevocation,cached,5,17,204,204,12,12,3,1,1,1,0,0,1,,write,120138240,0
+revoked-recheck,PalletPickupRevocation,recheck,6,17,204,204,12,12,3,0,0,0,0,0,1,,denied,123529865,1
+permitted-cached,PalletPickupRevocation,cached,7,17,204,204,12,12,3,1,1,0,0,0,0,,write,120167700,0
+permitted-recheck,PalletPickupRevocation,recheck,8,17,204,204,12,12,3,1,1,0,0,0,0,,write,125276220,1
+wrong-pallet,PalletPickupRevocation,cached,9,17,204,205,12,12,3,0,0,0,0,0,0,,wrong_pallet,120165765,0
+missing-carton,PalletPickupRevocation,cached,10,17,204,204,12,11,3,0,0,0,0,0,0,,incomplete_load,120111768,0

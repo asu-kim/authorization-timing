@@ -1,0 +1,5 @@
+report_tag_ns,compute_tag_ns,answer_tag_ns,gate_tag_ns,timer_tag_ns,report_ns,compute_ns,timer_due_ns,timer_ns,trigger_ns,send_ns,evaluation_ns,receive_ns,handler_ns,ready_ns,gate_ns,dispatch_ns,age_ns,requests,initial_requests,initial_send_ns,initial_receive_ns,initial_verdict,reply_verdict,selected,reason,value,source,job,repeat,policy,fault,injected_ms,grant_state,age_basis,rtt_ns,deadline_miss,stale_release
+,30000000,,30000000,30000000,,2000,30000000,,,,,,,,2000,,,0,0,,0,1,-1,none,lf-complete,6,lf-model,1,0,timer,0,0,persistent,evaluation,,0,0
+11000000,41000000,,41000000,30000000,0,1000,30000000,,,,,,,,1000,,,1,0,,0,1,-1,none,lf-complete,6,lf-model,2,0,timer,1,0,persistent,evaluation,,0,0
+21000000,41000000,,41000000,30000000,1000,1000,30000000,,,,,,,,1000,,,1,0,,0,1,-1,none,lf-complete,6,lf-model,3,0,timer,2,0,persistent,evaluation,,0,0
+31000000,41000000,,41000000,30000000,1000,1000,30000000,,,,,,,,1000,,,1,0,,0,1,-1,none,lf-complete,6,lf-model,4,0,timer,3,0,persistent,evaluation,,0,0

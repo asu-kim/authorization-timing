@@ -1,0 +1,34 @@
+{
+  "mode": "live",
+  "clock": "job-relative monotonic",
+  "time_scale": 5,
+  "order_id": 29,
+  "expected_pallet": 517,
+  "expected_cartons": 18,
+  "shipping_dock": 7,
+  "os": "Darwin",
+  "machine": "arm64",
+  "python": "3.12.0",
+  "started_utc": "2026-12-14T04:49:10.746691+00:00",
+  "source_sha256": {
+    "lib/AccessControl.lf": "f5b96c44543611ddd86572f5b93aabb2477cc5cdd9b7a18fae4ef313709cf0d7",
+    "lib/Auth.lf": "6cde8ac59c3759ac90788fe58aeb44f1ae441f8385e6bb66561cbc46dd08370c",
+    "lib/Checks.lf": "a15ec40140d69d2428e211cc671344f7967c0bec53174d2c0ad562813b90eba2",
+    "lib/InitialAuthorization.lf": "d015855812c652d42c1edc4fbeff833146178a8324c59f7a96820df27e71d699",
+    "lib/PickupController.lf": "761458664f759f980460225604d080b6a91c0182333a0f84eeba1f43a8058f8a",
+    "lib/ResourceOwner.lf": "0f5cc5cfe0586cb50764d244a837c761d67885173d7eea4d4dd6580f577527a8",
+    "lib/Robots.lf": "20eb45644ec11c1c9885151b77d743af62fd38389b5b1dcfc5dd6ca2fd3ef3f9",
+    "lib/shipment.h": "64ddbc317c6eec84162d28e39c63514f61040f143252db426cd4512bec33f2b4",
+    "lib/timing.h": "e0dd48cab128eacb3548c142c86bcca3a777a0cebff299b084fa7ed380ab4684",
+    "re-execution/PalletPickupReExecution.lf": "0ef3e1c8be3ce47bba1d4a87ff8b662f05fa03387c58b2c2157d02b167880569",
+    "revocation/PalletPickupRevocation.lf": "63a0e40abbc9f4a8426d5b9c48df3a7365fcf241425cfb252451fa5939b73764",
+    "timer/PalletPickupTimer.lf": "7f2c4649a2f72c3a16f9425dea062b5ab3589c9e1dc2ab7f63b00a7ac4db5035",
+    "run.py": "5a39654c1ed0670744b179980b9fba59fc0ac9abfa224f6803f2e2e6ab47c963",
+    "scripts/live_fixture.py": "dbf5e68665729a99b2a6e27caa84521aec25d1538fc325ece3fbdd7aa43a08d5"
+  },
+  "complete": true,
+  "cases": [
+    "permitted-recheck"
+  ],
+  "sst_auth_jar_sha256": "d91887b468eca7c9a676c2287ac5d71c061471ec97320ad595537f8a1718332e"
+}

@@ -1,0 +1,46 @@
+{
+  "date_local": "2026-11-26T18:29:38.014558-07:00",
+  "platform": "macOS-26.5.2-arm64-arm-64bit",
+  "python": "3.12.0 (main, May 19 2026, 13:57:42) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "python_executable": "/Users/hokeun/.pyenv/versions/3.12.0/bin/python3",
+  "measured_trials": 630,
+  "warmups": 21,
+  "base_revision": "46b8bf7e943e6b39e1ee1afd9a0f65cf244e83bf",
+  "submodules": [
+    " 9831f2c044f5b63a93c20fab59f1e7fa4ed48c13 third_party/iotauth (v2.1.0)",
+    " 29e0a7efc191070de369601ffe3b7068295e713c third_party/lingua-franca (v0.13.0)",
+    " 6823f3a2dcf9b087d6cfcb8c49019c4b6799ef0f third_party/playground-lingua-franca (date23-915-g6823f3a2)"
+  ],
+  "sha256_at_start": {
+    "src/gate.h": "458d45ead70f1155a667097df78290b7b8fa6e774b02f4d77754f74f9b993c6a",
+    "src/Recovery.lf": "7afe1bbec3ba296ab6fd56eafdca7f3209bbef039ff723e954d720fd07217d97",
+    "src/OneTaskReplay.lf": "ef0088a18fa85e2e09fa189a80a673dbf1a628d08780517e1c7d60ab4a5e0fe0",
+    "src/service.py": "a9e30488bf401f1ca634cd2022e9b9c6b8e83a52867ca1753938c24bb11af383",
+    "scripts/measure.py": "ca295b5ccf013f5feaa75cc7e8ea1356b6d33d3e970e663ce8ea182cb6c1f424",
+    "scripts/replay.py": "e1c0f3ceab04e05cb222ebdf5949b405fea36d4ba87f830bb9aa9c2466051af2",
+    "build/bin/Recovery": "1396d8b568fe6a2e39042454d632ea23555e201c6e5c35302a43318d359a775d",
+    "build/bin/OneTaskReplay": "d4954e0f29f9a67903475e88ef7d8bb8e3851889397a5a52fb1823a108a7b88f"
+  },
+  "output_sha256": {
+    "checks.csv": "783d01e23f02d3196a3d9dbcee959d37752918c5a302f49004aae9efc00fdc60",
+    "lf-model.csv": "20e88aed85efc64daf944907a034c5cd2f40f1a8db4e3ceaa1e878e24d3026cc",
+    "playground-replay.csv": "e8e9ecedb68a29d42b19869864a2543329b06c8abc0f1f2c5ca513cfe82ee219",
+    "scenario.json": "b87ecb887f05d5b1083fad4d1bffbf2c2e50a30727eb6e4ea852d5bad06c007f",
+    "summary.csv": "911ae0642970895423b9b12d784ffb860b2f16010cf8687b9654a47a84a1edca",
+    "trials.csv": "13694c52f50db67c44d4bf62f50fc223bf39005446ede6f016e9d9173bde8f5c",
+    "warmups.csv": "6d8f768b8e75f857d1e12e716c5f82fac898c648e75a0c44fd80e6a505acfe0e"
+  },
+  "command": "python3 scripts/measure.py mac --out <new-dir>",
+  "build": "make build/bin/Recovery build/bin/OneTaskReplay",
+  "pairing": "One seed (20261126). Each repetition shuffles condition groups; within each, shuffles policies.",
+  "boundary": "CLOCK_MONOTONIC sampled immediately before local mailbox write; one LF process per job.",
+  "timer": "A separate timer pthread sleeps to job start + offset, then tests published completion under a mutex. LF completion obtains the same mutex. Equal-clock physical observations serialize by mutex acquisition. The logical replay prioritizes completion at a simultaneous LF tag.",
+  "availability": "ready_ns is the earliest fresh positive at max(compute, worker receipt), independent of deadline. handler_ns is LF callback entry. A terminal release can precede the callback of an optional request; shutdown drains that worker.",
+  "service": "Loopback test service supplies midpoint evaluation on CLOCK_MONOTONIC. Injected delay is the sum of two requested sleeps. RTT includes socket setup, service, scheduling and reply receipt.",
+  "controls": "compute-only records completion with no decision worker, no timer and no mailbox output.",
+  "checks": [
+    "first failure, report, W=15, 4 ms delay: stale positive",
+    "middle failure, nominal timer, 11 ms delay",
+    "healthy, fixed at 6 ms, 35 ms delay: initial release before worker receipt/handler"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "reference": {
+    "source": "one-task.json",
+    "fixed_ms": 6,
+    "nominal_ms": 30,
+    "extra_latencies_ms": [34, 35, 36]
+  },
+  "delayed-healthy": {
+    "source": "one-task.json",
+    "healthy_completion_delay_ms": 2,
+    "nominal_ms": 32,
+    "fixed_ms": 6,
+    "latencies_ms": [10, 11, 12]
+  },
+  "uncertain-duration": {
+    "segments": 2,
+    "healthy_cost_vectors_ms": [[2, 4], [4, 4]],
+    "failure_ms": [6, 5],
+    "report_delay_ms": 2,
+    "deadline_ms": 15,
+    "fresh_ms": 9,
+    "fixed_ms": 5,
+    "average_ms": 7,
+    "nominal_ms": 8,
+    "latencies_ms": [4, 7, 8]
+  }
+}

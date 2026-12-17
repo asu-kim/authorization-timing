@@ -1,0 +1,2 @@
+case,program,policy,job,order_id,expected_pallet,scanned_pallet,expected_cartons,stacked_cartons,dock,pickup_issued,dock_delivery,pickup_after_hold,fault,publication_lag_units,revoked,model_rtt_ms,outcome,terminal_ns,extra_requests
+report-last,PalletPickupReExecution,report,1,17,204,204,12,12,3,1,1,0,3,0,0,,write,206432000,1

@@ -1,0 +1,9 @@
+[submodule "third_party/lingua-franca"]
+	path = third_party/lingua-franca
+	url = https://github.com/lf-lang/lingua-franca.git
+[submodule "third_party/playground-lingua-franca"]
+	path = third_party/playground-lingua-franca
+	url = https://github.com/lf-lang/playground-lingua-franca.git
+[submodule "third_party/iotauth"]
+	path = third_party/iotauth
+	url = https://github.com/iotauth/iotauth.git

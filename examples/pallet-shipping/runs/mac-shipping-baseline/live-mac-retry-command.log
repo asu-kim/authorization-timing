@@ -1,0 +1,12 @@
+case                       outcome      time (ms)   extra checks
+finish-last                late         214.023        1
+report-last                late         210.040        1
+timer-healthy              write        152.660        0
+fixed-healthy              write        152.712        1
+revoked-cached             write        125.020        0
+revoked-recheck            denied       129.733        1
+permitted-cached           write        124.632        0
+permitted-recheck          write        130.679        1
+wrong-pallet               wrong_pallet   125.055        0
+missing-carton             incomplete_load   125.067        0
+Verified 10 jobs. Traces: /Users/hokeun/Development/podc-2027/podc-2027-experiments/examples/pallet-shipping/runs/2026-12-09-mac17-8/live-mac-retry

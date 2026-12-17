@@ -1,0 +1,8 @@
+source,entry,fault,failed_segment,logical_tag_ns
+lf-model,OneTaskReplay,0,0,30000000
+lf-model,OneTaskReplay,1,1,11000000
+lf-model,OneTaskReplay,1,0,41000000
+lf-model,OneTaskReplay,2,2,21000000
+lf-model,OneTaskReplay,2,0,41000000
+lf-model,OneTaskReplay,3,3,31000000
+lf-model,OneTaskReplay,3,0,41000000

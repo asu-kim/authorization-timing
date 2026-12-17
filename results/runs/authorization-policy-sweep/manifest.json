@@ -1,0 +1,35 @@
+{
+  "command_argv": [
+    "/Users/hokeun/.pyenv/versions/3.12.0/bin/python3",
+    "scripts/model.py",
+    "--out",
+    "results/runs/2026-11-26-model"
+  ],
+  "output_directory": "results/runs/2026-11-26-model",
+  "rerun": "python3 scripts/model.py",
+  "python": "3.12.0",
+  "base_revision": "46b8bf7",
+  "evidence": "deterministic model, milliseconds",
+  "conditions": {
+    "receipt_delay": "each row realizes the indicated delay exactly",
+    "evaluation": "q, exact midpoint of q and a, or a; inclusive comparisons",
+    "traffic": "additional requests after one supplied eligible positive decision per job",
+    "readiness": "first local join of visible completion and usable positive evidence, even if past D",
+    "output": "at most one release; a late reply is delivered and cannot cause another release"
+  },
+  "persistent_rows": 1650,
+  "control_rows": 22,
+  "input_sha256": {
+    "scripts/model.py": "5ba55a239be0da650ed45cf3118f88fc302afd30dde97423cf2ee85df282b49d",
+    "scripts/check_bound.py": "e8574ffc30587ab19d4eadc132d5865cb3d4c769d1f5460bdb237f3e50869a59",
+    "src/model.py": "4d1ce49976394942ee70044a848acb3735032cb51fa75f6db7a84c6ad9b4678d",
+    "scenarios/one-task.json": "8b586252c92e27f82f9e88e8959c26a79959e874d6c333b686a3037eb5e0558b",
+    "scenarios/task-observations.json": "6c0c9093814cb4c5b73b4d94a4ea6bbef47a79270a2546c470890d0b3e2958ae"
+  },
+  "output_sha256": {
+    "traces.csv": "60a02946554f888f3c0c2b9eb7b563bae49284bcdf2798053a49faacf5236133",
+    "summary.csv": "7c5c124912044fe119a2c94eb2b7ae05729ad140846b44ad08c51b0cea638d26",
+    "controls.csv": "adab9611ac60510dc6d99ded7dc656bec31ac5a4b5ac5e67af1df91197d97e01",
+    "checks.json": "7c4973ab830eb08fbf166deb1c15a6a95a612b4535baac28409484f18248a5cb"
+  }
+}

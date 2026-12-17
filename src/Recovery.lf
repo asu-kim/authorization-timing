@@ -1,0 +1,86 @@
+target C {
+  workers: 1,
+  keepalive: true,
+  files: ["gate.h"]
+}
+
+main reactor {
+  preamble {=
+    #include "gate.h"
+  =}
+  logical action begin
+  logical action segment_end
+  logical action nominal_observation
+  physical action answer
+  state segment: int = 1
+  state re_executed: bool = false
+  state checkpoint: int = 0
+
+  reaction(startup) -> begin {=
+    configure();
+    lf_schedule(begin, MSEC(2));
+  =}
+
+  reaction(begin) -> segment_end, nominal_observation, answer {=
+    begin_job(answer);
+    start_tag = lf_time_logical_elapsed();
+    if (model_run && policy == NOMINAL_TIMER)
+      lf_schedule(nominal_observation, timer_offset);
+    lf_schedule(segment_end, (fault == 1 ? MSEC(failure_ms) : MSEC(success_ms)));
+  =}
+
+  reaction(segment_end) -> segment_end, answer {=
+    int64_t tag = lf_time_logical_elapsed() - start_tag;
+    if (!model_run) pace_until(job_start + tag);
+    if (self->segment == fault && !self->re_executed) {
+      report_tag = tag;
+      report_ns = now_ns();
+      self->re_executed = true;
+      if (!model_run && policy == ON_REPORT) {
+        pthread_mutex_lock(&gate_lock);
+        launch(answer);
+        pthread_mutex_unlock(&gate_lock);
+      }
+      lf_schedule(segment_end, MSEC(success_ms));
+    } else {
+      self->checkpoint += self->segment;
+      if (self->segment < segments) {
+        self->segment++;
+        lf_schedule(segment_end, (self->segment == fault ? MSEC(failure_ms) : MSEC(success_ms)));
+      } else {
+        pthread_mutex_lock(&gate_lock);
+        value = self->checkpoint;
+        compute_tag = tag;
+        compute_ns = now_ns();
+        if (!model_run && policy == AT_COMPLETION && !valid_at(initial, compute_ns))
+          launch(answer);
+        finish_gate(tag);
+        bool stop = terminal && !pending;
+        pthread_mutex_unlock(&gate_lock);
+        if (stop) lf_request_stop();
+      }
+    }
+  =}
+
+  // Declaration order puts a simultaneous visible completion before this timer.
+  reaction(nominal_observation) {=
+    timer_tag = lf_time_logical_elapsed() - start_tag;
+    queried = !compute_ns;
+  =}
+
+  reaction(answer) {=
+    handler_ns = now_ns();
+    pthread_join(worker, NULL);
+    pthread_mutex_lock(&gate_lock);
+    pending = false;
+    answer_tag = lf_time_logical_elapsed() - start_tag;
+    finish_gate(answer_tag);
+    bool stop = terminal;
+    pthread_mutex_unlock(&gate_lock);
+    if (stop) lf_request_stop();
+  =}
+
+  reaction(shutdown) {=
+    print_trace();
+  =}
+}

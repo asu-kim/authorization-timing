@@ -1,0 +1,43 @@
+{
+  "mode": "live",
+  "clock": "job-relative monotonic",
+  "time_scale": 5,
+  "order_id": 17,
+  "expected_pallet": 204,
+  "expected_cartons": 12,
+  "shipping_dock": 3,
+  "os": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "started_utc": "2026-11-27T18:37:45.877771+00:00",
+  "source_sha256": {
+    "lib/AccessControl.lf": "d9d8f4a7bd8e1d0db5ae4eefa13ae540458267766ec83d3e3fb930ef95b87058",
+    "lib/Auth.lf": "54072ad05339be69e34f2edb947563840a723e4baac4d36296322b004aa46157",
+    "lib/Checks.lf": "88b46ca9fa8b85aa2a6b9ccfc3854f0fb61654179333bfa78ae17c7b348bdf1b",
+    "lib/InitialAuthorization.lf": "88795db3bd2f46d010dad6db4967b75c9311b1e3e1b41f712dbd9b4718ddc6c0",
+    "lib/PickupController.lf": "afabddc27f3e62a377064624ee5935b2d315c471afd887562ed1dd93b75955e3",
+    "lib/ResourceOwner.lf": "79d784a01e948c08eae09edb76be3becaa10b46e85a9e017ca42c93a54844c6f",
+    "lib/Robots.lf": "73c395532c75a420f0933dac520f0f7e4d2194ab7ae3783171b9cd40104618d2",
+    "lib/shipment.h": "64ddbc317c6eec84162d28e39c63514f61040f143252db426cd4512bec33f2b4",
+    "lib/timing.h": "e0dd48cab128eacb3548c142c86bcca3a777a0cebff299b084fa7ed380ab4684",
+    "re-execution/PalletPickupReExecution.lf": "76ff4cfdd1095fee7c7a710e8872e2449352104878feae832b4229ff1b73fa76",
+    "revocation/PalletPickupRevocation.lf": "b721f68ec9d5b5bd98cc4add183ad6c3feb52d78f5727d973294e3f9e4241a47",
+    "timer/PalletPickupTimer.lf": "5d955d114f63ae0e26b4366f68c17e4b05d9d9a9f4a05eb28eb387ed37f800f7",
+    "run.py": "5b9f468fade8b202aa6f83fe56922469eb9f13ea180e3f1f9a50eb66e6a55396",
+    "scripts/live_fixture.py": "f25063891b47d4d6c7495dbda09b27fe3eb6f5f3b1b4d33fde6ccfd48d246b44"
+  },
+  "complete": true,
+  "cases": [
+    "finish-last",
+    "report-last",
+    "timer-healthy",
+    "fixed-healthy",
+    "revoked-cached",
+    "revoked-recheck",
+    "permitted-cached",
+    "permitted-recheck",
+    "wrong-pallet",
+    "missing-carton"
+  ],
+  "sst_auth_jar_sha256": "26edf90d306219a95987f2db23a9b1e62ee30ba078b24141465e3fba58b352bb"
+}
