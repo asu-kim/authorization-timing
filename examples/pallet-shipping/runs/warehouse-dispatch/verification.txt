@@ -1,0 +1,6 @@
+finish check, maximum response time 0.4 s
+report check, maximum response time 0.9 s
+timer check, maximum response time 1 s
+fixed check, maximum response time 2.5 s
+L=1 s, minimum extra requests without a failure 0
+L=1.1 s, minimum extra requests without a failure 1

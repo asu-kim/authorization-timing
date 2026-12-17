@@ -1,0 +1,2 @@
+case,program,policy,job,order_id,expected_pallet,scanned_pallet,expected_cartons,stacked_cartons,dock,pickup_issued,dock_delivery,pickup_after_hold,fault,publication_lag_units,revoked,model_rtt_ms,outcome,terminal_ns,extra_requests
+permitted-recheck,PalletPickupRevocation,recheck,1,29,517,517,18,18,7,1,1,0,0,0,0,,write,6510278000,1

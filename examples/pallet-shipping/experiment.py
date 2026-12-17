@@ -11,6 +11,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 EXPERIMENTS = HERE.parents[1]
 PLAYGROUND = EXPERIMENTS / "third_party/playground-lingua-franca/examples/C/src/pallet-shipping"
+# Choose the LF sources before importing the runner that defines the case names.
+WAREHOUSE = "--warehouse" in sys.argv[1:]
+if WAREHOUSE:
+    PLAYGROUND = HERE / "warehouse"
 sys.path.insert(0, str(PLAYGROUND))
 from run import PROGRAMS, add_job_arguments, next_output, require, run_suite, save_csv, sha
 
@@ -66,10 +70,14 @@ def run_delegation(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--warehouse", action="store_true",
+                        help="use the warehouse schedule and separate lift and travel intervals")
     sub = parser.add_subparsers(dest="mode", required=True)
+    add_job_arguments(sub.add_parser("model", help="run all LF simulations or select individual cases"))
     live = sub.add_parser("live", help="run shipping jobs against the private Auth101 fixture")
     add_job_arguments(live)
-    live.add_argument("--scale", type=int, default=5, help="milliseconds per scenario unit")
+    if not WAREHOUSE:
+        live.add_argument("--scale", type=int, default=5, help="milliseconds per scenario unit")
     delegation = sub.add_parser("delegation", help="check access before and after policy changes")
     delegation.add_argument("--out", required=True, type=Path, help="new audit directory")
     figures = sub.add_parser("figures", help="render native LF diagrams and trace sequences")
@@ -77,7 +85,9 @@ def main():
     figures.add_argument("--live-traces", type=Path, help="optional live shipping run")
     figures.add_argument("--out", required=True, type=Path, help="figure directory")
     args = parser.parse_args()
-    if args.mode == "live":
+    if args.mode == "model":
+        run_suite(args)
+    elif args.mode == "live":
         from live_fixture import open_fixture
         if args.out is None:
             args.out = next_output(HERE / "runs", "live-shipping")

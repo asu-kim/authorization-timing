@@ -3,3 +3,5 @@ runs/*
 !runs/direct-delivery-sst-delegation/
 !runs/standalone-runner-check/
 runs/*/figures/
+!runs/warehouse-dispatch/
+!runs/warehouse-dispatch/figures/

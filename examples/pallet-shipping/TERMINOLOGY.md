@@ -9,7 +9,7 @@
 | Re-execution | Running the failed part of the pickup computation again, starting from its saved state. | [Kim and Kim, TCRS 2025](https://hokeun.github.io/slides/TCRS_2025_Slides_Kim.pdf). |
 | Revocation | Withdrawal of an authorization by the resource owner. | [SST documentation](https://iotauth.github.io/docs/intro) and [RFC 7662](https://www.rfc-editor.org/rfc/rfc7662.html#section-4). |
 | Logical time | When an event is intended to occur. A reaction executes at a fixed logical time. | [LF time and timers](https://www.lf-lang.org/docs/writing-reactors/time-and-timers/) |
-| Physical time | Time measured by the system clock. The live SST runs record elapsed physical time from job start with the host’s monotonic clock. | [LF time and timers](https://www.lf-lang.org/docs/writing-reactors/time-and-timers/) and [clock selection in the implementation](../../third_party/playground-lingua-franca/examples/C/src/pallet-shipping/lib/timing.h) |
+| Physical time | Time measured by the system clock. The live SST runs record elapsed physical time from task start with the host’s monotonic clock. | [LF time and timers](https://www.lf-lang.org/docs/writing-reactors/time-and-timers/) and [clock selection in the implementation](warehouse/lib/timing.h) |
 
 By default, LF waits until physical time reaches the event’s logical time and processes it as soon as possible thereafter. Processing can start late. Physical time advances during a reaction even though its logical time stays fixed.
 

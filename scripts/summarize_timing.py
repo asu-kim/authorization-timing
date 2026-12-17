@@ -1,5 +1,7 @@
 """Summarize the archived Mac timing and shipment-hold trials. No live services are required."""
+import argparse
 import csv
+import json
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
@@ -7,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "results/runs"
-SHIPPING = ROOT / "examples/pallet-shipping/runs/mac-shipping-baseline/live-mac-retry"
+SHIPPING = ROOT / "examples/pallet-shipping/runs"
 MS = 1_000_000
 DEADLINE = 42 * MS
 
@@ -104,27 +106,40 @@ def timing_table(writer):
           sum(int(r["handler_ns"]) > DEADLINE for r in misses))
 
 
-def shipping_table(writer):
-    print("\nMac shipping trials with a 160 ms deadline (ms from task start)")
+def shipping_table(writer, baseline=False):
+    directory = SHIPPING / ("mac-shipping-baseline/live-mac-retry" if baseline else "warehouse-dispatch/live-mac")
+    manifest = json.loads((directory / "manifest.json").read_text())
+    if manifest["mode"] != "live" or not manifest["complete"]:
+        raise ValueError("Expected completed live SST traces")
+    if baseline:
+        unit, divisor, digits, deadline = "ms", MS, 3, 160
+    else:
+        unit, divisor, digits, deadline = "s", 1000 * MS, 6, manifest["deadline_ms"] / 1000
+    print(f"\nMac shipping trials with a {deadline:g} {unit} deadline ({unit} from task start)")
     writer.writerow(["Case", "Hold acknowledged", "Issued or withheld", "Outcome"])
     for case in ("revoked-cached", "revoked-recheck", "permitted-cached", "permitted-recheck"):
-        rows = read_rows(SHIPPING / f"{case}.csv")
-        events = {r["event"]: int(r["time_ns"]) / MS for r in rows}
+        rows = read_rows(directory / f"{case}.csv")
+        events = {r["event"]: int(r["time_ns"]) / divisor for r in rows}
         held = "revocation_ack" in events
-        ack = f"{events['revocation_ack']:.3f}" if held else "--"
+        ack = f"{events['revocation_ack']:.{digits}f}" if held else "--"
         if "denied" in events and "write" not in events:
             time, outcome = events["denied"], "Denied"
         elif "write" in events and "arrived_at_dock" in events:
             time = events["write"]
+            if time > deadline:
+                raise ValueError(f"{case}: issue after deadline")
             if held and time <= events["revocation_ack"]:
                 raise ValueError(f"{case}: command preceded the hold")
             outcome = "Issued after hold" if held else "Delivered"
         else:
             raise ValueError(f"Unexpected outcome for {case}")
-        writer.writerow([case, ack, f"{time:.3f}", outcome])
+        writer.writerow([case, ack, f"{time:.{digits}f}", outcome])
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", action="store_true", help="show the earlier 160 ms shipping trials")
+    args = parser.parse_args()
     output = csv.writer(sys.stdout, lineterminator="\n")
     timing_table(output)
-    shipping_table(output)
+    shipping_table(output, args.baseline)

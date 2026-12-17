@@ -1,0 +1,8 @@
+step,actor,operation,result,start_ns,end_ns
+1,Node1,request,deny,4625,21697917
+2,Node0,delegate,DelegationGrant,21920417,37836250
+3,Node1,request,grant,38004959,41544167
+4,Node0,revoke,DelegationRevoke,41694542,47496584
+5,Node1,request,deny,47799834,49325875
+6,Node0,delegate,DelegationGrant,49473667,53826292
+7,Node1,request,grant,54007625,56491542

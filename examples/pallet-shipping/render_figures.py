@@ -21,12 +21,32 @@ FIGURES = (
 )
 
 
-def native_diagram(entry, temp, out, stem):
+def timing(traces):
+    data = json.loads((traces / "manifest.json").read_text())
+    if "scan_ms" not in data:
+        return FIGURES, "ms", 1e6
+    deadline = data["deadline_ms"] / 1000
+    figures = (
+        (*FIGURES[0][:2], deadline, FIGURES[0][3]),
+        (*FIGURES[1][:2], deadline,
+         (("timer-overrun", "Check at 6.5 s if unfinished"), ("fixed-last", "Check at 5 s on every task"))),
+        (*FIGURES[2][:2], deadline, FIGURES[2][3]),
+    )
+    return figures, "s", 1e9
+
+
+def native_diagram(entry, temp, out, stem, compact=False):
     lfd = shutil.which(os.environ.get("LFD", "lfd"))
     inkscape = shutil.which("inkscape") or "/Applications/Inkscape.app/Contents/MacOS/inkscape"
     if not lfd or not Path(inkscape).is_file():
         raise RuntimeError("Figure regeneration needs lfd on PATH (or set LFD) and Inkscape.")
-    subprocess.run([lfd, str(entry)], cwd=temp, check=True)
+    lib = Path(lfd).resolve().parents[1] / "lib"
+    if compact:
+        # Render the same LF source with port labels hidden for the paper.
+        overview = entry.parents[1] / "Overview.java"
+        subprocess.run(["java", "-cp", str(lib / "*"), str(overview), str(entry)], cwd=temp, check=True)
+    else:
+        subprocess.run([lfd, str(entry)], cwd=temp, check=True)
     svg = out/(stem+"-lf.svg")
     # Preserve the native drawing while omitting the exporter timestamp and trailing blanks.
     drawing = (temp/(entry.stem+".svg")).read_text(encoding="utf-8")
@@ -60,12 +80,13 @@ def sequence(traces, panels, deadline, target):
     blue, green, red, dark = "#185590", "#12624a", "#8a3040", "#202833"
     fig, axes = plt.subplots(2, 1, figsize=(7.6, 3.6), sharex=True)
     fig.subplots_adjust(left=.205, right=.98, top=.955, bottom=.155, hspace=.42)
-    upper = 36 if deadline == 32 else 50
+    _, unit, divisor = timing(traces)
+    upper = 8 if unit == "s" else (36 if deadline == 32 else 50)
     for ax, (name, title) in zip(axes, panels):
         with (traces/(name+".csv")).open() as f:
             rows = list(csv.DictReader(f))
-        events = {r["event"]: (int(r["time_ns"])/1e6, float(r["value"])) for r in rows}
-        ax.set_xlim(-1.0, upper+1)
+        events = {r["event"]: (int(r["time_ns"])/divisor, float(r["value"])) for r in rows}
+        ax.set_xlim((-.1, upper+.6) if unit == "s" else (-1.0, upper+1))
         ax.set_ylim(-.48, 2.68)
         ax.set_title(title, loc="left", fontsize=10.2, fontweight="bold", color=dark, pad=3)
         ax.set_yticks([2,1,0], ["Pickup controller", "Authorization service", "Pickup command"])
@@ -96,11 +117,12 @@ def sequence(traces, panels, deadline, target):
         if "revocation_ack" in events:
             t, _ = events["revocation_ack"]
             point(t, 1, "X", red)
-            label(t, 1, f"hold acknowledged {t:g}", (4,3), color=red)
+            label(t, 1, f"hold acknowledged {t:g}", (-4,3), "right", red)
         command, _ = events["command"]
         point(command, 2, "s", dark, 18)
-        label(command, 2, f"ready {command:g}", (-3,4) if deadline-command <= 2 else (0,4),
-              "right" if deadline-command <= 2 else "center")
+        right = unit == "ms" and deadline-command <= 2
+        label(command, 2, f"ready {command:g}", (-3,4) if right else (2,4),
+              "right" if right else ("left" if unit == "s" else "center"))
         if "request" in events:
             q, _ = events["request"]
             a, granted = events["reply"]
@@ -111,16 +133,16 @@ def sequence(traces, panels, deadline, target):
             label(q, 1, f"request {q:g}", (-3,-10), "right", blue)
             label(a, 1, ("grant" if granted else "deny")+f" {a:g}", (3,-10), color=color)
         outcome = next(r for r in rows if r["event"] in {"late","denied","write"})
-        at = int(outcome["time_ns"])/1e6
+        at = int(outcome["time_ns"])/divisor
         released = outcome["event"] == "write"
         after_hold = released and "revocation_ack" in events
         direction = green if released and not after_hold else red
         point(at, 0, "o" if released else "X", direction, 27)
-        msg = {"write":"issued", "late":"too late", "denied":"withheld"}[outcome["event"]]
+        msg = {"write":"issued", "late":"late reply", "denied":"withheld"}[outcome["event"]]
         msg = "issued after hold" if after_hold else msg
         label(at, 0, f"{msg} {at:g}", (-5,1), "right", direction)
-        ax.xaxis.set_major_locator(MultipleLocator(5))
-    axes[-1].set_xlabel(f"Time since job start (ms)       Dashed line at the {deadline} ms deadline", fontsize=9.0, labelpad=4)
+        ax.xaxis.set_major_locator(MultipleLocator(1 if unit == "s" else 5))
+    axes[-1].set_xlabel(f"LF logical time since task start ({unit})       Dashed line at the {deadline:g} {unit} deadline", fontsize=9.0, labelpad=4)
     fig.savefig(target, format="pdf", facecolor="white", metadata={"Title":target.stem})
     plt.close(fig)
 
@@ -144,7 +166,7 @@ def combined(native, seq, target):
 
 
 def live_revocation(traces, target):
-    """One trace per control, plotted against job start and command publication."""
+    """One trace per control, plotted against task start and command publication."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -164,10 +186,11 @@ def live_revocation(traces, target):
                                      gridspec_kw={"width_ratios":[1,1.2]})
     fig.subplots_adjust(left=.23, right=.98, top=.82, bottom=.24, wspace=.15)
     system = {"Darwin": "macOS"}.get(manifest["os"], manifest["os"])
-    fig.suptitle(f"Live SST on {system} ({manifest['machine']})"
-                 f"     •     {manifest['time_scale']} ms per scenario unit", x=.24, ha="left",
+    warehouse = "scan_ms" in manifest
+    description = (f"{manifest['deadline_ms']/1000:g} s command deadline" if warehouse else f"{manifest['time_scale']} ms per scenario unit")
+    fig.suptitle(f"Live SST on {system} ({manifest['machine']})     •     {description}", x=.24, ha="left",
                  fontsize=10.6, fontweight="bold")
-    left.set_title("Time since job start (ms)", loc="left", fontsize=9)
+    left.set_title("Time since task start (s)" if warehouse else "Time since task start (ms)", loc="left", fontsize=9)
     right.set_title("Time since command was ready (ms)", loc="left", fontsize=9)
     for ax in (left,right):
         ax.set_ylim(-.48, 3.55)
@@ -181,7 +204,10 @@ def live_revocation(traces, target):
     end = max(e["command"] for _, e, _ in cases)
     tail = max(max(e[k],e.get("reply",0)) - e["command"] for _,e,k in cases)
     left.set_xlim(-.04*end, 1.12*end)
-    right.set_xlim(-.04*max(1,tail), 1.7*max(1,tail))
+    if warehouse:
+        from matplotlib.ticker import FuncFormatter
+        left.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x/1000:g}"))
+    right.set_xlim(-.04*max(1, tail), (2.1 if warehouse else 1.7)*max(1, tail))
     for i, (label, e, k) in enumerate(cases):
         y = 3-i
         ready = e["command"]
@@ -189,7 +215,7 @@ def live_revocation(traces, target):
         left.plot(ready,y,marker="s",ms=5,color=gray)
         if "revocation_ack" in e:
             left.plot(e["revocation_ack"],y,marker="X",ms=6,color=red)
-            left.annotate(f"{e['revocation_ack']:.1f}", (e["revocation_ack"],y),
+            left.annotate(f"{e['revocation_ack']/1000:.3f}" if warehouse else f"{e['revocation_ack']:.1f}", (e["revocation_ack"],y),
                           xytext=(0,5), textcoords="offset points", ha="center", fontsize=8, color=red)
         if "request" in e:
             q, a = e["request"]-ready, e["reply"]-ready
@@ -218,11 +244,10 @@ def motivation(traces, target):
 
     with (traces/"revoked-cached.csv").open() as stream:
         events = {r["event"]: r for r in csv.DictReader(stream)}
-    def ms(event):
-        return int(events[event]["time_ns"]) / 1e6
-
-    grant, hold, issue = map(ms, ("initial_grant", "revocation_ack", "write"))
-    deadline = next(d for name, _, d, _ in FIGURES if name == "revocation")
+    figures, unit, divisor = timing(traces)
+    grant, hold, issue = (int(events[key]["time_ns"]) / divisor
+                          for key in ("initial_grant", "revocation_ack", "write"))
+    deadline = next(d for name, _, d, _ in figures if name == "revocation")
     if not grant < hold < issue <= deadline:
         raise ValueError("Expected an on-time command after an acknowledged hold.")
     pallet, dock = (events[e]["value"] for e in ("pallet_ready", "arrived_at_dock"))
@@ -286,13 +311,21 @@ def motivation(traces, target):
         return 21 + 206*t/deadline
     line([at(grant), at(hold)], [26, 26], blue, 1.7)
     line([at(hold), at(deadline)], [26, 26], red, 1.7)
-    label(124, 33, "Shipment on hold", 7.5, red)
+    label((at(hold)+at(deadline))/2 if unit == "s" else 124, 33, "Shipment on hold", 7.1, red)
     for t, text, symbol, color in (
         (grant, "Initial\ngrant", "o", blue), (hold, "Hold\nacknowledged", "X", red),
         (issue, "Command\nissued", "D", red), (deadline, "Command\ndeadline", "|", ink)):
         ax.plot(at(t), 26, symbol, ms=8 if symbol == "|" else 5.2, color=color, markeredgewidth=1.25)
-        label(at(t), 41, f"{t:g} ms", 8, color, True)
-        label(at(t), 11, text, 7.6)
+        x = at(t)
+        if unit == "s":
+            # Keep the markers proportional and separate their captions.
+            caption = {hold: 135, issue: 187, deadline: 231}.get(t, x)
+            if caption != x:
+                line([x, caption], [22, 20], color, .65)
+        else:
+            caption = x
+        label(x, 44 if unit == "s" else 41, f"{t:g} {unit}", 8, color, True)
+        label(caption, 11, text, 7.2 if unit == "s" else 7.6)
     fig.savefig(target, format="pdf", facecolor="white",
                 metadata={"Title": "An on-time pickup command after a shipment hold"})
     plt.close(fig)
@@ -305,8 +338,7 @@ def company_sequence(trace, target):
     import matplotlib.pyplot as plt
     with trace.open() as stream:
         events = {r["event"]: r for r in csv.DictReader(stream)}
-    def ms(name):
-        return int(events[name]["time_ns"]) / 1e6
+    _, unit, divisor = timing(trace.parent)
     pallet = int(events["pallet_ready"]["value"])
     order = int(events["delivery_confirmed"]["value"])
     dock = int(events["arrived_at_dock"]["value"])
@@ -321,14 +353,14 @@ def company_sequence(trace, target):
     labels = [("Manufacturer", "Palletizing robot", orange),
               ("Contractor", "Controller and forklift", blue),
               ("Manufacturer", "Auth", orange)]
-    ax.text(.035,9.85,"ms",ha="center",va="top",fontsize=7.5,color=dark)
+    ax.text(.035,9.85,unit,ha="center",va="top",fontsize=7.5,color=dark)
     for x, (company, role, color) in zip(xs, labels):
         ax.text(x,9.85,company,ha="center",va="top",fontsize=8,fontweight="bold",color=color)
         ax.text(x,9.23,role,ha="center",va="top",fontsize=7.5,color=dark)
         ax.plot([x,x],[.27,8.64],color="#a7b2b8",lw=.9,ls=(0,(3,2)),zorder=0)
 
     def timestamp(y, event):
-        ax.text(.067, y, f"{ms(event):g}", ha="right", va="center", fontsize=8, color=dark)
+        ax.text(.09, y, f"{int(events[event]['time_ns'])/divisor:g}", ha="right", va="center", fontsize=8, color=dark)
 
     def message(y,source,dest,event,label):
         timestamp(y, event)
@@ -344,14 +376,26 @@ def company_sequence(trace, target):
         ax.annotate(label,(x,y),xytext=(6,0),textcoords="offset points",fontsize=7.5,va="center",color=dark,
                     bbox=dict(boxstyle="square,pad=.08",facecolor="white",edgecolor="none"))
 
-    message(8.04,0,1,"pallet_ready",f"Pallet {pallet} ready")
-    activity(7.12, "failure", f"Re-execute segment {events['failure']['value']}")
-    message(6.01,1,2,"request","Check permission")
-    message(4.90,2,1,"reply","Grant")
-    activity(3.86,"write","Issue pickup command")
-    activity(2.89,"pickup_started","Start simulated pickup")
-    activity(1.92,"arrived_at_dock",f"Arrive at dock {dock}")
-    message(.7,1,0,"delivery_confirmed",f"Order {order} delivered")
+    if unit == "s":
+        message(8.08,0,1,"pallet_ready",f"Pallet {pallet} ready")
+        activity(7.26,"scan_complete","Scan complete")
+        activity(6.44,"failure",f"Re-execute segment {events['failure']['value']}")
+        message(5.56,1,2,"request","Check permission")
+        message(4.72,2,1,"reply","Grant")
+        activity(3.94,"write","Issue pickup command")
+        activity(3.12,"pickup_started","Start simulated pickup")
+        activity(2.30,"lift_complete","Lift complete")
+        activity(1.48,"arrived_at_dock",f"Arrive at dock {dock}")
+        message(.60,1,0,"delivery_confirmed",f"Order {order} delivered")
+    else:
+        message(8.04,0,1,"pallet_ready",f"Pallet {pallet} ready")
+        activity(7.12, "failure", f"Re-execute segment {events['failure']['value']}")
+        message(6.01,1,2,"request","Check permission")
+        message(4.90,2,1,"reply","Grant")
+        activity(3.86,"write","Issue pickup command")
+        activity(2.89,"pickup_started","Start simulated pickup")
+        activity(1.92,"arrived_at_dock",f"Arrive at dock {dock}")
+        message(.7,1,0,"delivery_confirmed",f"Order {order} delivered")
     fig.savefig(target,format="pdf",facecolor="white",metadata={"Title":"Pallet pickup and delivery to the shipping dock"})
     plt.close(fig)
 
@@ -362,28 +406,32 @@ def policy_comparison(traces, target):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
+    figures, unit, divisor = timing(traces)
+    seconds = unit == "s"
+    limits = (4.8, 8) if seconds else (0, 48)
     panels = (
         ("(a) Re-execution", ("At completion", "On failure report")),
-        ("(b) Timer", ("30 ms timer", "Fixed at 6 ms")),
-        ("(c) Shipment hold", ("Cached decision", "Required fresh check")),
+        ("(b) Timer", ("If unfinished at 6.5 s", "Fixed at 5 s") if seconds else
+         ("If unfinished at 30 ms", "Fixed at 6 ms")),
+        ("(c) Shipment hold", ("Cached grant", "Required fresh check")),
     )
     blue, red, green, dark = "#185590", "#8a3040", "#12624a", "#202833"
     fig, axes = plt.subplots(3, 1, figsize=(7.1, 3.05), sharex=True)
-    fig.subplots_adjust(left=.19, right=.815, top=.87, bottom=.16, hspace=.61)
-    fig.text(.19, .98, "◆  command ready     ×  failure or hold acknowledged     ━  authorization exchange",
+    fig.subplots_adjust(left=.19, right=.77, top=.87, bottom=.16, hspace=.61)
+    fig.text(.19, .98, "◆  Command ready     ×  Failure or hold acknowledged     ━  Authorization exchange",
              fontsize=8, va="top", color=dark)
-    for ax, (_, _, deadline, cases), (title, labels) in zip(axes, FIGURES, panels):
+    for ax, (_, _, deadline, cases), (title, labels) in zip(axes, figures, panels):
         ax.set_title(title, loc="left", fontsize=9, fontweight="bold", color=dark, pad=2)
-        ax.set_title(f"{deadline} ms deadline", loc="right", fontsize=7.5, pad=2)
-        ax.set(xlim=(0, 48), ylim=(-.47, 1.48), yticks=[1, 0], yticklabels=labels)
+        ax.set_title(f"{deadline:g} {unit} deadline", loc="right", fontsize=7.5, pad=2)
+        ax.set(xlim=limits, ylim=(-.47, 1.48), yticks=[1, 0], yticklabels=labels)
         ax.axvline(deadline, color=dark, linestyle=(0, (2, 2)), linewidth=.8, zorder=0)
         ax.tick_params(axis="both", length=0, labelsize=8)
         for spine in ax.spines.values():
             spine.set_visible(False)
         for y, (case, _) in zip((1, 0), cases):
             with (traces / (case + ".csv")).open() as stream:
-                events = {row["event"]: int(row["time_ns"]) / 1e6 for row in csv.DictReader(stream)}
-            ax.hlines(y, 0, 48, color="#c8cdd2", linewidth=.7, zorder=0)
+                events = {row["event"]: int(row["time_ns"]) / divisor for row in csv.DictReader(stream)}
+            ax.hlines(y, *limits, color="#c8cdd2", linewidth=.7, zorder=0)
             ax.plot(events["command"], y+.12, "D", ms=3.7, color=dark)
             signal = events.get("failure", events.get("revocation_ack"))
             if signal is not None:
@@ -394,13 +442,21 @@ def policy_comparison(traces, target):
                 ax.plot([start, end], [y-.14, y-.14], "|", ms=5, color=blue)
             terminal, = {"write", "late", "denied"}.intersection(events)
             after_hold = terminal == "write" and "revocation_ack" in events
-            result = "Issued after hold" if after_hold else {"write": "Issued", "late": "Too late", "denied": "Denied"}[terminal]
-            color = green if terminal == "write" and not after_hold else red
             at = events[terminal]
+            if terminal == "late":
+                # The initial grant is outdated when the command becomes available.
+                result = f"Outdated initial grant\nLate reply at {events['reply']:g} {unit}"
+            elif terminal == "denied":
+                result = f"Denied at {at:g} {unit}"
+            elif after_hold:
+                result = f"Issued after hold at {at:g} {unit}"
+            else:
+                result = f"Issued at {at:g} {unit}"
+            color = green if terminal == "write" and not after_hold else red
             ax.plot(at, y, "o", ms=4, color=color)
-            ax.text(49, y, f"{result} {at:g}", va="center", fontsize=8, color=color)
-    axes[-1].set_xticks(range(0, 46, 5))
-    axes[-1].set_xlabel("LF logical time since job start (ms)", fontsize=8.5, labelpad=3)
+            ax.text(1.02, y, result, transform=ax.get_yaxis_transform(), va="center", fontsize=8, color=color, linespacing=1.05)
+    axes[-1].set_xticks([i/2 for i in range(10, 17)] if seconds else range(0, 46, 5))
+    axes[-1].set_xlabel(f"LF logical time since task start ({unit})", fontsize=8.5, labelpad=3)
     fig.savefig(target, format="pdf", facecolor="white", metadata={"Title": "Pallet pickup policy comparisons"})
     plt.close(fig)
 
@@ -435,7 +491,10 @@ def make_figures(root, programs, traces, out, live=None):
         overview = out/"shipping-policy-comparison.pdf"
         policy_comparison(traces, overview)
         preview.append(overview)
-        for name, program, deadline, panels in FIGURES:
+        figures, unit, _ = timing(traces)
+        if unit == "s":
+            native_diagram(root/programs["PalletPickupTimer"], Path(tmp), out, "shipping-overview", compact=True)
+        for name, program, deadline, panels in figures:
             stem = "shipping-"+name
             native_diagram(root/programs[program], Path(tmp), out, stem)
             seq = out/(stem+"-sequence.pdf")
