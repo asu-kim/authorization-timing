@@ -82,3 +82,9 @@ make sst SST_PYTHON="$(command -v python3)"
 The [preparation script](scripts/prepare-sst.sh) builds a local copy of Auth that listens on loopback. The runner starts Auth101 and Node0 with a fresh database, uses ports 21900–21903 and stops the processes on exit. Generated credentials and service logs stay under the ignored `build/` directory.
 
 The [original baseline](results/manifest.json) and historical run manifests retain their input hashes, timestamps and original command paths. See the [deployment plan](docs/ubuntu-ns3.md) for experiments with separate hosts.
+
+## License
+
+This project is licensed under the [BSD 2-Clause License](LICENSE) (`BSD-2-Clause`).
+
+The [warehouse example](examples/pallet-shipping/warehouse/) and [OneTaskReplay.lf](src/OneTaskReplay.lf) use code from the Lingua Franca Playground. The [Playground copyright notice and license](examples/pallet-shipping/warehouse/LICENSE) apply to that code. The [submodules](.gitmodules) under `third_party/` retain their own licenses.
