@@ -344,23 +344,28 @@ def company_sequence(trace, target):
     dock = int(events["arrived_at_dock"]["value"])
     fig, ax = plt.subplots(figsize=(3.5, 2.9))
     fig.subplots_adjust(left=.02, right=.99, bottom=.03, top=.97)
-    # Leave room for the contractor's longer role between the manufacturer's two lifelines.
-    xs = [.215, .565, .86]
+    # Give the time column enough room for the full unit label.
+    if unit == "s":
+        xs = [.30, .595, .875]
+        time_label, label_x, time_x = "seconds (s)", .073, .11
+    else:
+        xs = [.215, .565, .86]
+        time_label, label_x, time_x = unit, .035, .09
     ax.set_xlim(0,1)
     ax.set_ylim(-.12,10)
     ax.axis("off")
     blue, orange, dark = "#205779","#874322","#172a34"
     labels = [("Manufacturer", "Palletizing robot", orange),
-              ("Contractor", "Controller and forklift", blue),
+              ("Contractor", "Controller & forklift", blue),
               ("Manufacturer", "Auth", orange)]
-    ax.text(.035,9.85,unit,ha="center",va="top",fontsize=7.5,color=dark)
+    ax.text(label_x, 9.85, time_label, ha="center", va="top", fontsize=7.2, color=dark)
     for x, (company, role, color) in zip(xs, labels):
         ax.text(x,9.85,company,ha="center",va="top",fontsize=8,fontweight="bold",color=color)
         ax.text(x,9.23,role,ha="center",va="top",fontsize=7.5,color=dark)
         ax.plot([x,x],[.27,8.64],color="#a7b2b8",lw=.9,ls=(0,(3,2)),zorder=0)
 
     def timestamp(y, event):
-        ax.text(.09, y, f"{int(events[event]['time_ns'])/divisor:g}", ha="right", va="center", fontsize=8, color=dark)
+        ax.text(time_x, y, f"{int(events[event]['time_ns'])/divisor:g}", ha="right", va="center", fontsize=8, color=dark)
 
     def message(y,source,dest,event,label):
         timestamp(y, event)
